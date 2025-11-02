@@ -1,0 +1,14 @@
+[
+  {
+    "question": "Who are the genestealer cults?",
+    "ground_truth": "Genestealer cults are a type of insidious alien cult in the Warhammer 40,000 universe, known for their ability to infiltrate human society and subvert it from within."
+  },
+  {
+    "question": "What are the key features of genestealer cults?",
+    "ground_truth": "Key features of genestealer cults include their use of hybrid offspring, psychic abilities, and a focus on revolution against the ruling powers."
+  },
+  {
+    "question": "How do genestealer cults infiltrate and spread?",
+    "ground_truth": "The genestealer cult system works by infiltrating human societies, using a combination of subterfuge, manipulation, and the promise of power to recruit followers. Once established, the cults use their hybrid offspring to further their goals, often leading to a violent uprising against the ruling authorities."
+  }
+]

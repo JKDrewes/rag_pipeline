@@ -1,0 +1,80 @@
+app:
+  debug: false
+  name: Local RAG Assistant
+  version: 2.0.0
+documents:
+  chunk_overlap: 50
+  chunk_size: 512
+  input_dir: data/input
+  output_dir: data/processed
+  supported_formats:
+  - .pdf
+  - .txt
+  - .md
+logging:
+  backup_count: 5
+  file: logs/rag_pipeline.log
+  format: '%(asctime)s - %(name)s - %(levelname)s - %(message)s'
+  level: INFO
+  max_file_size: 10MB
+models:
+  embedding:
+    device: cpu
+    name: all-MiniLM-L6-v2
+  llm:
+    default_temperature: 0.3
+    max_tokens: 8192
+    name: gemma3:4b
+    safety_margin: 200
+    timeout: 120
+    url: http://localhost:11434/api/generate
+    # Smaller model for evaluation to reduce memory usage
+    eval_model: tinyllama
+ocr:
+  language: eng
+  tesseract_path: C:\Program Files\Tesseract-OCR\tesseract.exe
+retrieval:
+  max_context_tokens: 6000
+  similarity_threshold: 0.7
+  top_k: 5
+  hybrid_search:
+    enabled: true
+    bm25_weight: 0.5
+    semantic_weight: 0.5
+    top_k_per_method: 20
+  reranking:
+    enabled: true
+    model: cross-encoder/ms-marco-MiniLM-L-6-v2
+    top_n: 5
+    batch_size: 32
+ui:
+  description: Ask questions based on your local knowledge base
+  host: 127.0.0.1
+  port: 7860
+  share: false
+  title: Local RAG Assistant
+vector_store:
+  index_type: flat
+  save_path: data/vector_store
+  type: faiss
+evaluation:
+  # NOTE: Evaluation disabled by default due to high memory requirements (~10GB+ RAM)
+  # Proper evaluation needs to assess main model (gemma3:4b) outputs, not backup model
+  # Enable only on systems with 16GB+ RAM and set llm.model to match your main model
+  enabled: false
+  test_set_path: data/evaluation/test_set.json
+  metrics_history_path: data/evaluation/metrics_history.json
+  metrics:
+    - faithfulness
+    - answer_relevancy
+    - context_precision
+    - context_recall
+  llm:
+    # Set to main model (gemma3:4b) for proper evaluation on high-memory systems
+    # Using tinyllama only evaluates backup model, not user-facing quality
+    model: tinyllama
+    temperature: 0.0
+  batch_size: 1
+  ab_testing:
+    enabled: false
+    experiments_path: data/evaluation/experiments.json

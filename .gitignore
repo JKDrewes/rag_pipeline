@@ -1,0 +1,121 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# C extensions
+*.so
+
+# Distribution / packaging
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# PyInstaller
+*.manifest
+*.spec
+
+# Installer logs
+pip-log.txt
+pip-delete-this-directory.txt
+
+# Unit test / coverage reports
+htmlcov/
+.tox/
+.nox/
+.coverage
+.coverage.*
+.cache
+nosetests.xml
+coverage.xml
+*.cover
+*.py,cover
+.hypothesis/
+.pytest_cache/
+cover/
+
+# Logs
+*.log
+
+# Jupyter Notebook
+.ipynb_checkpoints
+
+# IPython
+profile_default/
+ipython_config.py
+
+# pyenv
+.python-version
+
+# Environments
+.env
+!.env.example
+.venv
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+
+# PyCharm
+.idea/
+
+# VS Code
+.vscode/
+*.code-workspace
+
+# Application specific
+logs/*.log
+logs/*.txt
+
+# Data directories (user content)
+data/input/*
+data/processed/*
+data/vector_store/*
+data/evaluation/metrics_history.json
+
+# Keep directory structure with README files
+!data/input/README.md
+!data/processed/README.md
+!data/vector_store/README.md
+!data/evaluation/README.md
+!data/evaluation/test_set.json
+
+# Vector store files
+*.faiss
+*.pkl
+*.index
+
+# Temporary files
+*.tmp
+*.temp
+~$*
+
+# OS specific
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Model files (too large for git)
+models/
+embeddings/
+
+# Legacy directories (to be removed)
+Documents/
+PDFs/
+Necessary Third Party Applications/
